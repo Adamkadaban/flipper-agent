@@ -1,0 +1,7 @@
+App(
+    appid="cli_agent",
+    apptype=FlipperAppType.PLUGIN,
+    entry_point="cli_agent_ep",
+    requires=["cli"],
+    sources=["agent.c", "agent/*.c"],
+)

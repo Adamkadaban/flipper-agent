@@ -1,0 +1,34 @@
+[project]
+name = "flipper-agent"
+version = "0.1.0"
+description = "Run scripts and native apps on a Flipper Zero over USB"
+requires-python = ">=3.11"
+readme = "README.md"
+license-files = ["LICENSE"]
+dependencies = [
+    "mcp>=1.12,<2",
+    "pyelftools>=0.33",
+    "pyserial>=3.5",
+]
+
+[project.urls]
+Repository = "https://github.com/Adamkadaban/flipper-agent"
+
+[project.scripts]
+flipper-agent = "flipper_agent.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.9.0,<0.10"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
